@@ -31,6 +31,13 @@ jobs:
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+      - name: Download scene from release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download scene-v1 --pattern 'video-scene.blend' --clobber || echo "no release scene, using repo scene.blend"
+          if [ -f video-scene.blend ]; then mv video-scene.blend scene.blend; fi
+          ls -lh scene.blend
       - name: Install Blender
         run: |
           sudo apt-get update -qq
